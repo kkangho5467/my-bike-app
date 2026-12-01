@@ -1,7 +1,7 @@
 """실습 13.3 - 서울 공공자전거 대여소 현황 앱 (Streamlit).
 
 실행:  streamlit run app.py
-인증키: .env 에 SEOUL_API_KEY=발급받은키 를 적는다(.env.example 참고).
+인증키: .env 에 SEOUL_API_KEY=발급받은키 를 적는다.
         Streamlit Community Cloud 에서는 Secrets 칸에 SEOUL_API_KEY = "발급받은키" 를 적는다.
         키가 없으면 sample 키로 대여소 5곳만 받는다.
 """
