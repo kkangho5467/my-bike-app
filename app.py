@@ -63,7 +63,9 @@ st.dataframe(found[["대여소", "남은 자전거", "거치대 수"]], hide_ind
 if found.empty:
     st.info("조건에 맞는 대여소가 없다.")
 else:
-    st.map(found, latitude="lat", longitude="lon", size=30)
+    colors = found["남은 자전거"].map(lambda n: "#E53935" if n == 0 else "#43A047")  # 0대 빨강, 그 외 초록
+    st.map(found.assign(color=colors), latitude="lat", longitude="lon", size=30, color="color")
+    st.caption("🔴 빨강: 남은 자전거 0대  ·  🟢 초록: 1대 이상")
 
 st.caption(f"받은 시각: {fetched_at:%Y-%m-%d %H:%M:%S} (한국 시각)")
 st.caption("출처: 서울 열린데이터광장, 서울시 공공자전거 실시간 대여정보")
